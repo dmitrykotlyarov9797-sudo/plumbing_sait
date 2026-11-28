@@ -1,0 +1,356 @@
+
+---
+import Navbar from '../components/Navbar.astro';
+import { getCanonicalUrl, getSeoTitle, site } from '../config/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  pathname?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description = site.seo.description,
+  image = site.business.images.ogImage,
+  pathname = '/',
+  noIndex = false,
+} = Astro.props;
+
+const business = site.business;
+const seo = site.seo;
+
+const canonicalUrl = getCanonicalUrl(pathname);
+const pageTitle = getSeoTitle(title);
+
+const ogImage = image.startsWith('http')
+  ? image
+  : `${seo.canonicalUrl.replace(/\/$/, '')}${image.startsWith('/') ? '' : '/'}${image}`;
+
+const phone = business.contact.phone;
+const address = business.address;
+
+// ------------------------------------------------------------
+// SCHEMA.ORG
+// ------------------------------------------------------------
+
+const schemaTypes = {
+  Plumber: 'Plumber',
+  HVACBusiness: 'HVACBusiness',
+  PlumbingAndHVAC: ['Plumber', 'HVACBusiness'],
+} as const;
+
+const businessTypes = schemaTypes[business.type];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': Array.isArray(businessTypes)
+    ? businessTypes
+    : businessTypes,
+
+  '@id': `${seo.canonicalUrl.replace(/\/$/, '')}/#business`,
+
+  name: business.branding.name,
+  description: business.branding.description,
+  url: seo.canonicalUrl,
+  image: ogImage,
+
+  telephone: phone,
+  email: business.contact.email,
+
+  foundingDate: String(business.foundingYear),
+
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: address.street,
+    addressLocality: address.city,
+    addressRegion: address.stateCode,
+    postalCode: address.zip,
+    addressCountry: address.countryCode,
+  },
+
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: business.coordinates.latitude,
+    longitude: business.coordinates.longitude,
+  },
+
+  openingHoursSpecification: Object.entries(
+    business.hours,
+  ).map(([day, hours]) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: day.charAt(0).toUpperCase() + day.slice(1),
+    description: hours,
+  })),
+
+  areaServed: site.serviceAreas.map((area) => ({
+    '@type': 'City',
+    name: area.name,
+    containedInPlace: {
+      '@type': 'State',
+      name: address.state,
+    },
+  })),
+
+  priceRange: '$$',
+
+  currenciesAccepted: 'USD',
+
+  paymentAccepted: 'Cash, Credit Card',
+
+  sameAs: Object.values(business.social).filter(
+    (url): url is string =>
+      typeof url === 'string' &&
+      url.startsWith('https://'),
+  ),
+
+  ...(business.rating.reviewCount > 0 && {
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: business.rating.value,
+      bestRating: business.rating.maxValue,
+      ratingCount: business.rating.reviewCount,
+    },
+  }),
+};
+
+const servicesSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${business.branding.name} Services`,
+  itemListElement: site.services.map((service, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Service',
+      name: service.name,
+      description: service.description,
+      provider: {
+        '@id': `${seo.canonicalUrl.replace(/\/$/, '')}/#business`,
+      },
+      areaServed: {
+        '@type': 'City',
+        name: address.city,
+      },
+    },
+  })),
+};
+
+// ------------------------------------------------------------
+// ROBOTS
+// ------------------------------------------------------------
+
+const robotsContent = noIndex
+  ? 'noindex, nofollow'
+  : seo.robots;
+
+// ------------------------------------------------------------
+// GOOGLE FONTS
+// ------------------------------------------------------------
+
+const googleFontsUrl =
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap';
+---
+
+<!doctype html>
+<html
+  lang={seo.language}
+  data-theme={business.branding.theme}
+>
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+      name="theme-color"
+      content="#142B4A"
+    />
+
+    <meta
+      name="color-scheme"
+      content="light"
+    />
+
+    <!-- Primary SEO -->
+
+    <title>{pageTitle}</title>
+
+    <meta
+      name="description"
+      content={description}
+    />
+
+    <meta
+      name="keywords"
+      content={seo.keywords.join(', ')}
+    />
+
+    <meta
+      name="robots"
+      content={robotsContent}
+    />
+
+    <link
+      rel="canonical"
+      href={canonicalUrl}
+    />
+
+    <meta
+      name="author"
+      content={business.branding.name}
+    />
+
+    <meta
+      name="geo.region"
+      content={seo.geoRegion}
+    />
+
+    <meta
+      name="geo.placename"
+      content={seo.geoPlacename}
+    />
+
+    <!-- Open Graph -->
+
+    <meta
+      property="og:type"
+      content={seo.ogType}
+    />
+
+    <meta
+      property="og:title"
+      content={pageTitle}
+    />
+
+    <meta
+      property="og:description"
+      content={description}
+    />
+
+    <meta
+      property="og:url"
+      content={canonicalUrl}
+    />
+
+    <meta
+      property="og:site_name"
+      content={business.branding.name}
+    />
+
+    <meta
+      property="og:locale"
+      content={seo.locale}
+    />
+
+    <meta
+      property="og:image"
+      content={ogImage}
+    />
+
+    <meta
+      property="og:image:alt"
+      content={business.branding.logoAlt}
+    />
+
+    <meta
+      property="og:image:width"
+      content="1200"
+    />
+
+    <meta
+      property="og:image:height"
+      content="630"
+    />
+
+    <!-- Twitter -->
+
+    <meta
+      name="twitter:card"
+      content={seo.twitterCard}
+    />
+
+    <meta
+      name="twitter:title"
+      content={pageTitle}
+    />
+
+    <meta
+      name="twitter:description"
+      content={description}
+    />
+
+    <meta
+      name="twitter:image"
+      content={ogImage}
+    />
+
+    <!-- Icons -->
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href={business.images.favicon}
+    />
+
+    <!-- Font Optimization -->
+
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+
+    <link
+      rel="stylesheet"
+      href={googleFontsUrl}
+    />
+
+    <!-- Structured Data -->
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(schema)}
+    />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(servicesSchema)}
+    />
+
+    <!-- Additional Head Content -->
+
+    <slot name="head" />
+  </head>
+
+  <body class="min-h-screen flex flex-col">
+    <a
+      href="#main-content"
+      class="skip-link"
+    >
+      Skip to main content
+    </a>
+
+    <Navbar />
+
+    <main
+      id="main-content"
+      class="flex-1"
+    >
+      <slot />
+    </main>
+
+    <slot name="footer" />
+  </body>
+</html>

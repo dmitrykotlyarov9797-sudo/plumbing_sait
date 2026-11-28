@@ -1,0 +1,399 @@
+
+---
+import {
+  site,
+  getPhoneHref,
+  getEmergencyPhoneHref,
+} from '../config/site';
+
+import {
+  Menu,
+  X,
+  Phone,
+  Wrench,
+  ChevronRight,
+} from 'lucide-astro';
+
+const business = site.business;
+const contact = business.contact;
+
+const navigation = [
+  {
+    label: 'Home',
+    href: '/',
+  },
+  {
+    label: 'Services',
+    href: '/#services',
+  },
+  {
+    label: 'About',
+    href: '/#about',
+  },
+  {
+    label: 'Reviews',
+    href: '/#reviews',
+  },
+  {
+    label: 'Service Areas',
+    href: '/#service-areas',
+  },
+  {
+    label: 'Contact',
+    href: '/#contact',
+  },
+];
+---
+
+<header
+  class="navbar-root sticky top-0 z-50 w-full bg-white border-b border-[var(--color-border)]"
+>
+  <div class="container-custom">
+
+    <div class="flex h-20 items-center justify-between gap-4">
+
+      <!-- LOGO -->
+
+      <a
+        href="/"
+        class="flex items-center gap-3 shrink-0"
+        aria-label={`${business.branding.name} homepage`}
+      >
+        <div
+          class="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white"
+        >
+          <Wrench size={24} strokeWidth={2.2} />
+        </div>
+
+        <div class="flex flex-col leading-tight">
+
+          <span class="text-base font-extrabold tracking-tight text-[var(--color-primary)] sm:text-lg">
+            {business.branding.shortName}
+          </span>
+
+          <span class="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--color-text-secondary)] sm:text-xs">
+            Plumbing & Cooling
+          </span>
+
+        </div>
+      </a>
+
+      <!-- DESKTOP NAVIGATION -->
+
+      <nav
+        class="hidden lg:flex items-center gap-6 xl:gap-8"
+        aria-label="Main navigation"
+      >
+        {
+          navigation.map((item) => (
+            <a
+              href={item.href}
+              class="navbar-link text-sm font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <!-- DESKTOP CONTACT -->
+
+      <div class="hidden lg:flex items-center gap-5">
+
+        <a
+          href={getPhoneHref()}
+          class="flex items-center gap-2 text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors"
+        >
+          <Phone
+            size={19}
+            strokeWidth={2.2}
+          />
+
+          <span class="text-sm font-bold whitespace-nowrap">
+            {contact.phoneDisplay}
+          </span>
+        </a>
+
+        <a
+          href={getEmergencyPhoneHref()}
+          class="btn btn-primary !min-h-11 !px-4 !py-2 !text-sm whitespace-nowrap"
+        >
+          <Phone size={16} />
+
+          Emergency Call
+        </a>
+
+      </div>
+
+      <!-- MOBILE ACTIONS -->
+
+      <div class="flex lg:hidden items-center gap-2">
+
+        <a
+          href={getEmergencyPhoneHref()}
+          class="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-accent)] text-white"
+          aria-label={`Call ${contact.emergencyPhoneDisplay}`}
+        >
+          <Phone size={21} />
+        </a>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-border)] text-[var(--color-primary)]"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-navigation"
+        >
+          <Menu
+            size={25}
+            strokeWidth={2}
+            class="menu-icon-open"
+          />
+
+          <X
+            size={25}
+            strokeWidth={2}
+            class="menu-icon-close hidden"
+          />
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MOBILE NAVIGATION -->
+
+  <div
+    id="mobile-navigation"
+    class="mobile-navigation hidden lg:hidden border-t border-[var(--color-border)] bg-white shadow-xl"
+    aria-hidden="true"
+    inert
+  >
+
+    <nav
+      class="container-custom py-4"
+      aria-label="Mobile navigation"
+    >
+
+      <div class="flex flex-col">
+
+        {
+          navigation.map((item) => (
+            <a
+              href={item.href}
+              class="mobile-nav-link flex items-center justify-between border-b border-[var(--color-border)] py-4 text-base font-semibold text-[var(--color-primary)] transition-colors hover:text-[var(--color-accent)]"
+              tabindex="-1"
+            >
+              {item.label}
+
+              <ChevronRight
+                size={18}
+                class="text-[var(--color-text-muted)]"
+              />
+            </a>
+          ))
+        }
+
+      </div>
+
+      <!-- MOBILE EMERGENCY CTA -->
+
+      <div class="mt-5 rounded-2xl bg-[var(--color-primary)] p-5">
+
+        <div class="mb-3">
+
+          <p class="text-sm font-bold text-white">
+            Need Emergency Service?
+          </p>
+
+          <p class="mt-1 text-xs text-white/70">
+            We're available 24 hours a day, 7 days a week.
+          </p>
+
+        </div>
+
+        <a
+          href={getEmergencyPhoneHref()}
+          class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-accent)] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[var(--color-accent-hover)]"
+        >
+          <Phone size={18} />
+
+          Call {contact.emergencyPhoneDisplay}
+        </a>
+
+      </div>
+
+    </nav>
+
+  </div>
+
+</header>
+
+<style>
+  .navbar-link {
+    position: relative;
+    padding-block: 0.5rem;
+  }
+
+  .navbar-link::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 2px;
+
+    background: var(--color-accent);
+
+    content: '';
+
+    transform: scaleX(0);
+    transform-origin: right;
+
+    transition: transform 180ms ease;
+  }
+
+  .navbar-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .mobile-navigation {
+    animation: menu-enter 180ms ease-out;
+  }
+
+  @keyframes menu-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-navigation {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(
+    '#mobile-menu-toggle',
+  );
+
+  const menu = document.querySelector<HTMLDivElement>(
+    '#mobile-navigation',
+  );
+
+  const openIcon = document.querySelector<SVGElement>(
+    '.menu-icon-open',
+  );
+
+  const closeIcon = document.querySelector<SVGElement>(
+    '.menu-icon-close',
+  );
+
+  const menuLinks = document.querySelectorAll<HTMLAnchorElement>(
+    '.mobile-nav-link',
+  );
+
+  if (toggle && menu && openIcon && closeIcon) {
+    let isOpen = false;
+
+    const openMenu = () => {
+      isOpen = true;
+
+      menu.classList.remove('hidden');
+      menu.removeAttribute('inert');
+
+      menu.setAttribute('aria-hidden', 'false');
+
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close navigation menu');
+
+      openIcon.classList.add('hidden');
+      closeIcon.classList.remove('hidden');
+
+      menuLinks.forEach((link) => {
+        link.removeAttribute('tabindex');
+      });
+
+      document.body.style.overflow = 'hidden';
+
+      menuLinks[0]?.focus();
+    };
+
+    const closeMenu = (returnFocus = false) => {
+      isOpen = false;
+
+      menu.classList.add('hidden');
+      menu.setAttribute('inert', '');
+      menu.setAttribute('aria-hidden', 'true');
+
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+
+      openIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+
+      menuLinks.forEach((link) => {
+        link.setAttribute('tabindex', '-1');
+      });
+
+      document.body.style.overflow = '';
+
+      if (returnFocus) {
+        toggle.focus();
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      if (isOpen) {
+        closeMenu(true);
+      } else {
+        openMenu();
+      }
+    });
+
+    menuLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        closeMenu();
+      });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen) {
+        closeMenu(true);
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!isOpen) return;
+
+      const target = event.target;
+
+      if (!(target instanceof Node)) return;
+
+      if (
+        !menu.contains(target) &&
+        !toggle.contains(target)
+      ) {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024 && isOpen) {
+        closeMenu();
+      }
+    });
+  }
+</script>

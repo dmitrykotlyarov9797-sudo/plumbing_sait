@@ -1,0 +1,341 @@
+
+---
+import {
+  site,
+  getPhoneHref,
+  getEmergencyPhoneHref,
+} from '../config/site';
+
+import {
+  Phone,
+  ArrowRight,
+  ShieldCheck,
+  Clock,
+  MapPin,
+  CheckCircle2,
+  Star,
+  Zap,
+} from 'lucide-astro';
+
+const business = site.business;
+const branding = business.branding;
+const contact = business.contact;
+const rating = business.rating;
+const address = business.address;
+
+const heroImage = business.images.hero;
+
+const city = address.city;
+const state = address.stateCode;
+
+const phoneHref = getPhoneHref();
+const emergencyPhoneHref = getEmergencyPhoneHref();
+
+const heroTitle = `Reliable Plumbing & HVAC Services in ${city}, ${state}`;
+
+const heroDescription =
+  `From emergency plumbing repairs to dependable air conditioning service, ` +
+  `${branding.name} keeps your home comfortable. ` +
+  `Professional residential service in ${city} and surrounding communities.`;
+
+const emergencyAvailable = Object.values(
+  business.hours,
+).every((hours) => hours.toLowerCase().includes('24'));
+
+const primaryAction = site.cta.primaryLabel;
+const secondaryAction = site.cta.secondaryLabel;
+---
+
+<section
+  id="home"
+  class="hero-section relative overflow-hidden bg-[var(--color-background-alt)]"
+  aria-labelledby="hero-title"
+>
+  <!-- Background decoration -->
+
+  <div
+    class="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-[var(--color-primary-light)] opacity-60 blur-3xl"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-custom relative z-10">
+
+    <div class="grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-20">
+
+      <!-- LEFT CONTENT -->
+
+      <div class="hero-content order-1">
+
+        <!-- Emergency Badge -->
+
+        <div
+          class="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/20 bg-[var(--color-accent-light)] px-4 py-2"
+        >
+          <span class="relative flex h-2.5 w-2.5">
+            <span
+              class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-accent)] opacity-50"
+            ></span>
+
+            <span
+              class="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--color-accent)]"
+            ></span>
+          </span>
+
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--color-primary)]">
+            {emergencyAvailable
+              ? '24/7 Emergency Service'
+              : 'Professional Home Services'}
+          </span>
+        </div>
+
+        <!-- Heading -->
+
+        <h1
+          id="hero-title"
+          class="max-w-2xl text-[2.65rem] font-extrabold leading-[1.08] tracking-[-0.045em] text-[var(--color-primary)] sm:text-5xl lg:text-[3.75rem] xl:text-[4.1rem]"
+        >
+          {heroTitle}
+        </h1>
+
+        <!-- Description -->
+
+        <p class="mt-6 max-w-xl text-base leading-8 text-[var(--color-text-secondary)] sm:text-lg">
+          {heroDescription}
+        </p>
+
+        <!-- Quick Benefits -->
+
+        <div class="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+
+          <div class="flex items-center gap-2">
+            <CheckCircle2
+              size={18}
+              class="shrink-0 text-[var(--color-accent)]"
+            />
+
+            <span class="text-sm font-semibold text-[var(--color-text)]">
+              Upfront Pricing
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <CheckCircle2
+              size={18}
+              class="shrink-0 text-[var(--color-accent)]"
+            />
+
+            <span class="text-sm font-semibold text-[var(--color-text)]">
+              Professional Technicians
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <CheckCircle2
+              size={18}
+              class="shrink-0 text-[var(--color-accent)]"
+            />
+
+            <span class="text-sm font-semibold text-[var(--color-text)]">
+              Residential Service
+            </span>
+          </div>
+
+        </div>
+
+        <!-- CTA BUTTONS -->
+
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+
+          <a
+            href={emergencyPhoneHref}
+            class="btn btn-primary min-h-14 justify-center px-7 text-base"
+            aria-label={`Call ${contact.emergencyPhoneDisplay} for emergency service`}
+          >
+            <Phone size={20} strokeWidth={2.5} />
+
+            {site.cta.emergencyLabel}
+          </a>
+
+          <a
+            href="#contact"
+            class="btn btn-secondary min-h-14 justify-center px-7 text-base"
+          >
+            {primaryAction}
+
+            <ArrowRight size={18} />
+          </a>
+
+        </div>
+
+        <!-- Phone Number -->
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+
+          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-primary-light)] text-[var(--color-primary)]">
+            <Phone size={18} />
+          </div>
+
+          <div>
+            <p class="text-xs font-medium text-[var(--color-text-secondary)]">
+              Need help right now? Call us:
+            </p>
+
+            <a
+              href={phoneHref}
+              class="text-lg font-extrabold tracking-tight text-[var(--color-primary)] transition-colors hover:text-[var(--color-accent)]"
+            >
+              {contact.phoneDisplay}
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Rating -->
+
+        <div class="mt-8 flex flex-wrap items-center gap-4 border-t border-[var(--color-border)] pt-6">
+
+          <div class="flex items-center gap-2">
+
+            <div class="flex items-center gap-0.5">
+              {
+                Array.from({ length: 5 }).map(() => (
+                  <Star
+                    size={17}
+                    fill="#F59E0B"
+                    color="#F59E0B"
+                    strokeWidth={1}
+                  />
+                ))
+              }
+            </div>
+
+            <span class="text-lg font-extrabold text-[var(--color-primary)]">
+              {rating.value.toFixed(1)}
+            </span>
+
+          </div>
+
+          <div class="h-8 w-px bg-[var(--color-border)]"></div>
+
+          <div>
+            <p class="text-sm font-bold text-[var(--color-primary)]">
+              {rating.platform} Rating
+            </p>
+
+            <p class="text-xs text-[var(--color-text-secondary)]">
+              {rating.reviewCount} customer reviews
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT IMAGE -->
+
+      <div class="hero-visual order-2 relative">
+
+        <div class="relative">
+
+          <!-- Main image -->
+
+          <div class="relative aspect-[4/4.2] overflow-hidden rounded-3xl bg-[var(--color-primary-light)] shadow-2xl sm:aspect-[5/4.5] lg:aspect-[4/4.5]">
+
+            <img
+              src={heroImage}
+              alt={`Professional plumbing and HVAC technician serving ${city}, ${state}`}
+              class="h-full w-full object-cover"
+              width="1000"
+              height="1100"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+
+            <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
+
+            <!-- Image caption -->
+
+            <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+
+              <div class="flex items-center gap-3">
+
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-md">
+                  <ShieldCheck size={27} />
+                </div>
+
+                <div>
+                  <p class="text-base font-extrabold text-white">
+                    {branding.name}
+                  </p>
+
+                  <p class="mt-1 text-sm text-white/80">
+                    Serving {city} and surrounding areas
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Floating Rating Card -->
+
+          <div class="absolute -left-3 top-8 rounded-2xl border border-white/70 bg-white p-4 shadow-xl sm:-left-7 sm:p-5">
+
+            <div class="flex items-center gap-3">
+
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50">
+                <Star
+                  size={23}
+                  fill="#F59E0B"
+                  color="#F59E0B"
+                />
+              </div>
+
+              <div>
+                <p class="text-xl font-extrabold text-[var(--color-primary)]">
+                  {rating.value.toFixed(1)}
+                </p>
+
+                <p class="text-xs font-medium text-[var(--color-text-secondary)]">
+                  {rating.platform} Rating
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Floating Emergency Card -->
+
+          <div class="absolute -bottom-5 -right-3 flex max-w-[230px] items-center gap-3 rounded-2xl bg-[var(--color-primary)] p-4 shadow-xl sm:-right-5 sm:p-5">
+
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[var(--color-accent)]">
+              <Zap size={24} fill="currentColor" />
+            </div>
+
+            <div>
+              <p class="text-sm font-extrabold text-white">
+                {emergencyAvailable
+                  ? 'Available 24/7'
+                  : 'Ready to Help'}
+              </p>
+
+              <p class="mt-1 text-xs leading-5 text-white/70">
+                Here when your home needs us.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+        </div>
+
+    </div>
+
+  </div>
+
+</section>

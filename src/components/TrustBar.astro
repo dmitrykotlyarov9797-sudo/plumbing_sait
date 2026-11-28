@@ -1,0 +1,142 @@
+
+---
+import { site } from '../config/site';
+
+import {
+  Clock,
+  ShieldCheck,
+  CheckCircle2,
+  Star,
+  BadgeCheck,
+} from 'lucide-astro';
+
+const business = site.business;
+const rating = business.rating;
+
+// Only display verified licensing claims.
+const trustBadges = site.trustBadges.filter((badge) => {
+  if (badge.title.toLowerCase().includes('licensed')) {
+    return business.license.verified;
+  }
+
+  return true;
+});
+
+const emergencyAvailable = Object.values(
+  business.hours,
+).every((hours) => hours.toLowerCase().includes('24'));
+
+const iconMap = {
+  clock: Clock,
+  'shield-check': ShieldCheck,
+  'check-circle': CheckCircle2,
+  star: Star,
+} as const;
+
+const ratingText = `${rating.value.toFixed(1)} / ${rating.maxValue}`;
+---
+
+<section
+  class="trust-section relative z-20 border-y border-[var(--color-border)] bg-white"
+  aria-label="Why choose us"
+>
+  <div class="container-custom">
+
+    <div class="grid grid-cols-2 gap-5 py-7 md:grid-cols-4 md:gap-6 md:py-8">
+
+      <!-- GOOGLE RATING -->
+
+      <div class="trust-item flex items-center gap-3">
+
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-500">
+          <Star
+            size={24}
+            fill="currentColor"
+            strokeWidth={1.5}
+          />
+        </div>
+
+        <div class="min-w-0">
+
+          <div class="flex items-center gap-1.5">
+            <span class="text-lg font-extrabold leading-none text-[var(--color-primary)]">
+              {rating.value.toFixed(1)}
+            </span>
+
+            <span class="text-amber-500 text-xs tracking-wider">
+              ★★★★★
+            </span>
+          </div>
+
+          <p class="mt-1 text-xs font-medium text-[var(--color-text-secondary)]">
+            {rating.platform} Rating
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CONFIGURED TRUST BADGES -->
+
+      {
+        trustBadges.slice(0, 3).map((badge) => {
+          const Icon = iconMap[
+            badge.icon as keyof typeof iconMap
+          ] ?? BadgeCheck;
+
+          const isEmergency =
+            badge.icon === 'clock' ||
+            badge.title.toLowerCase().includes('24/7');
+
+          return (
+            <div class="trust-item flex items-center gap-3">
+
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-light)] text-[var(--color-primary)]">
+                <Icon
+                  size={23}
+                  strokeWidth={2}
+                />
+              </div>
+
+              <div class="min-w-0">
+
+                <p class="text-sm font-extrabold leading-snug text-[var(--color-primary)]">
+                  {isEmergency && !emergencyAvailable
+                    ? 'Professional Service'
+                    : badge.title}
+                </p>
+
+                <p class="mt-1 text-xs leading-snug text-[var(--color-text-secondary)]">
+                  {isEmergency && !emergencyAvailable
+                    ? 'Here to help with home repairs.'
+                    : badge.description}
+                </p>
+
+              </div>
+
+            </div>
+          );
+        })
+      }
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .trust-item {
+    min-width: 0;
+  }
+
+  @media (max-width: 380px) {
+    .trust-item {
+      gap: 0.5rem;
+    }
+
+    .trust-item > div:first-child {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  }
+</style>

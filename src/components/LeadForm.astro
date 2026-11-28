@@ -1,0 +1,384 @@
+---
+import { Phone, Mail, MapPin, Clock, ShieldCheck, ArrowRight } from 'lucide-astro';
+
+import {
+  site,
+  getFullAddress,
+  getPhoneHref,
+  getBusinessHours,
+} from '../config/site';
+
+const form = site.form;
+const fields = form.fields;
+const business = site.business;
+
+const availableServices = site.services;
+
+const address = getFullAddress();
+const businessHours = getBusinessHours();
+const inputClass =
+  'mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/15';
+
+const labelClass = 'block text-sm font-semibold text-slate-700';
+---
+
+<section
+  id="contact"
+  class="section-padding bg-white"
+  aria-labelledby="contact-heading"
+>
+  <div class="container-custom">
+    <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div class="flex flex-col justify-center">
+        <span class="section-eyebrow">
+          Get in Touch
+        </span>
+
+        <h2
+          id="contact-heading"
+          class="section-heading mt-3"
+        >
+          {form.title}
+        </h2>
+
+        <p class="section-description mt-4">
+          {form.subtitle}
+        </p>
+
+        <div class="mt-8 space-y-5">
+          <a
+            href={getPhoneHref()}
+            class="group flex items-center gap-4"
+            aria-label={`Call ${business.contact.phoneDisplay}`}
+          >
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-light)] text-[var(--color-primary)]">
+              <Phone size={21} aria-hidden="true" />
+            </span>
+
+            <span>
+              <span class="block text-sm text-slate-500">
+                Call us directly
+              </span>
+              <span class="mt-1 block text-lg font-bold text-slate-900 transition-colors group-hover:text-[var(--color-primary)]">
+                {business.contact.phoneDisplay}
+              </span>
+            </span>
+          </a>
+
+          <a
+            href={`mailto:${business.contact.email}`}
+            class="group flex items-center gap-4"
+          >
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-light)] text-[var(--color-primary)]">
+              <Mail size={21} aria-hidden="true" />
+            </span>
+
+            <span>
+              <span class="block text-sm text-slate-500">
+                Email
+              </span>
+              <span class="mt-1 block font-semibold text-slate-900 transition-colors group-hover:text-[var(--color-primary)]">
+                {business.contact.email}
+              </span>
+            </span>
+          </a>
+
+          <div class="flex items-center gap-4">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-light)] text-[var(--color-primary)]">
+              <MapPin size={21} aria-hidden="true" />
+            </span>
+
+            <span>
+              <span class="block text-sm text-slate-500">
+                Service Location
+              </span>
+              <span class="mt-1 block font-semibold text-slate-900">
+                {address}
+              </span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-light)] text-[var(--color-primary)]">
+              <Clock size={21} aria-hidden="true" />
+            </span>
+
+            <span>
+              <span class="block text-sm text-slate-500">
+                Business Hours
+              </span>
+              <span class="mt-1 block font-semibold text-slate-900">
+               {businessHours}
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <div class="flex items-start gap-3">
+            <ShieldCheck
+              size={22}
+              class="mt-0.5 shrink-0 text-[var(--color-primary)]"
+              aria-hidden="true"
+            />
+
+            <div>
+              <h3 class="font-bold text-slate-900">
+                Your Information Is Important
+              </h3>
+              <p class="mt-1 text-sm leading-6 text-slate-600">
+                We use the information you provide to respond to
+                your service request. Please do not include
+                sensitive personal or financial information.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8">
+        <div class="mb-7">
+          <h3 class="text-2xl font-bold text-slate-900">
+            Request a Service
+          </h3>
+
+          <p class="mt-2 text-sm leading-6 text-slate-600">
+            Fill out the form and contact us to discuss your needs.
+          </p>
+        </div>
+
+        <form
+          id="lead-contact-form"
+          action={`mailto:${business.contact.email}`}
+          method="POST"
+          enctype="text/plain"
+          class="space-y-5"
+        >
+          {fields.name && (
+            <div>
+              <label for="lead-name" class={labelClass}>
+                Full Name
+              </label>
+              <input
+                id="lead-name"
+                name="Name"
+                type="text"
+                autocomplete="name"
+                required
+                maxlength="100"
+                placeholder="Your name"
+                class={inputClass}
+              />
+            </div>
+          )}
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            {fields.phone && (
+              <div>
+                <label for="lead-phone" class={labelClass}>
+                  Phone Number
+                </label>
+                <input
+                  id="lead-phone"
+                  name="Phone"
+                  type="tel"
+                  autocomplete="tel"
+                  required
+                  maxlength="30"
+                  placeholder="(555) 123-4567"
+                  class={inputClass}
+                />
+              </div>
+            )}
+
+            {fields.email && (
+              <div>
+                <label for="lead-email" class={labelClass}>
+                  Email Address
+                </label>
+                <input
+                  id="lead-email"
+                  name="Email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  maxlength="254"
+                  placeholder="you@example.com"
+                  class={inputClass}
+                />
+              </div>
+            )}
+          </div>
+
+          {fields.service && (
+            <div>
+              <label for="lead-service" class={labelClass}>
+                Service Needed
+              </label>
+
+              <select
+                id="lead-service"
+                name="Service"
+                required
+                class={inputClass}
+              >
+                <option value="">Select a service</option>
+
+                {availableServices.map((service) => (
+                  <option value={service.id}>
+                    {service.name}
+                  </option>
+                ))}
+
+                <option value="other">
+                  Other / Not Sure
+                </option>
+              </select>
+            </div>
+          )}
+
+          {fields.preferredDate && (
+            <div>
+              <label for="lead-date" class={labelClass}>
+                Preferred Appointment Date
+              </label>
+              <input
+                id="lead-date"
+                name="Preferred Date"
+                type="date"
+                class={inputClass}
+              />
+            </div>
+          )}
+
+          {fields.message && (
+            <div>
+              <label for="lead-message" class={labelClass}>
+                How Can We Help?
+              </label>
+              <textarea
+                id="lead-message"
+                name="Message"
+                rows="4"
+                maxlength="2000"
+                placeholder="Tell us briefly about the issue..."
+                class={inputClass}
+              ></textarea>
+            </div>
+          )}
+
+          <div class="space-y-3 border-t border-slate-100 pt-5">
+            <label class="flex cursor-pointer items-start gap-3">
+              <input
+                type="checkbox"
+                name="SMS and Calls Consent"
+                value="Yes"
+                required
+                class="mt-1 h-4 w-4 shrink-0 accent-[var(--color-primary)]"
+              />
+
+              <span class="text-xs leading-5 text-slate-600">
+                {form.consentText}
+              </span>
+            </label>
+
+            <p class="text-xs leading-5 text-slate-500">
+              {form.privacyText}
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="btn-primary flex w-full items-center justify-center gap-2"
+          >
+            {form.submitLabel}
+            <ArrowRight size={17} aria-hidden="true" />
+          </button>
+
+          <p class="text-center text-xs leading-5 text-slate-500">
+            Submitting this form will open your email application
+            with your request addressed to {business.contact.email}.
+          </p>
+
+          <p
+            id="lead-form-status"
+            class="hidden rounded-lg bg-amber-50 p-3 text-sm text-amber-900"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const formElement = document.querySelector<HTMLFormElement>(
+    '#lead-contact-form'
+  );
+
+  const statusElement = document.querySelector<HTMLElement>(
+    '#lead-form-status'
+  );
+
+  const serviceSelect = document.querySelector<HTMLSelectElement>(
+    '#lead-service'
+  );
+
+  if (serviceSelect) {
+    const params = new URLSearchParams(window.location.search);
+    const requestedService = params.get('service');
+
+    if (
+      requestedService &&
+      Array.from(serviceSelect.options).some(
+        (option) => option.value === requestedService
+      )
+    ) {
+      serviceSelect.value = requestedService;
+    }
+  }
+
+  formElement?.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (!formElement.reportValidity()) {
+      return;
+    }
+
+    const formData = new FormData(formElement);
+    const entries = Array.from(formData.entries());
+
+    const body = entries
+      .map(([key, value]) => `${key}: ${String(value)}`)
+      .join('\n\n');
+
+    const subject = encodeURIComponent(
+      'Website Service Request'
+    );
+
+    const encodedBody = encodeURIComponent(body);
+
+    const emailAddress = formElement
+      .getAttribute('action')
+      ?.replace('mailto:', '');
+
+    if (!emailAddress) {
+      if (statusElement) {
+        statusElement.textContent =
+          'Unable to prepare your email. Please call us directly.';
+        statusElement.classList.remove('hidden');
+      }
+      return;
+    }
+
+    window.location.href =
+      `mailto:${emailAddress}?subject=${subject}&body=${encodedBody}`;
+
+    if (statusElement) {
+      statusElement.textContent =
+        'Your email application should open with your service request. Please review and send the email to complete your request.';
+      statusElement.classList.remove('hidden');
+    }
+  });
+</script>
