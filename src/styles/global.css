@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 
 /*
@@ -24,57 +23,53 @@
   color-scheme: light;
 
   /* Brand */
-  --color-primary: #142B4A;
-  --color-primary-hover: #1D3B60;
-  --color-primary-light: #EAF0F7;
+  --color-primary: #142b4a;
+  --color-primary-hover: #1d3b60;
+  --color-primary-light: #eaf0f7;
 
-  --color-accent: #F47B35;
-  --color-accent-hover: #DC6423;
-  --color-accent-light: #FFF1E8;
+  --color-accent: #f47b35;
+  --color-accent-hover: #dc6423;
+  --color-accent-light: #fff1e8;
 
   /* Backgrounds */
-  --color-background: #FFFFFF;
-  --color-background-alt: #F7F9FC;
-  --color-background-dark: #10243D;
+  --color-background: #ffffff;
+  --color-background-alt: #f7f9fc;
+  --color-background-dark: #10243d;
 
   /* Typography */
   --color-text: #182433;
   --color-text-secondary: #657386;
-  --color-text-muted: #94A0AF;
-  --color-text-inverse: #FFFFFF;
+  --color-text-muted: #94a0af;
+  --color-text-inverse: #ffffff;
 
   /* Borders */
-  --color-border: #E5EAF0;
-  --color-border-strong: #CFD7E1;
+  --color-border: #e5eaf0;
+  --color-border-strong: #cfd7e1;
 
   /* States */
-  --color-success: #15803D;
-  --color-success-light: #DCFCE7;
+  --color-success: #15803d;
+  --color-success-light: #dcfce7;
 
-  --color-error: #DC2626;
-  --color-error-light: #FEE2E2;
+  --color-error: #dc2626;
+  --color-error-light: #fee2e2;
 
-  --color-warning: #D97706;
-  --color-warning-light: #FEF3C7;
+  --color-warning: #d97706;
+  --color-warning-light: #fef3c7;
 
   /* Components */
-  --color-button-text: #FFFFFF;
-  --color-card: #FFFFFF;
-  --color-input: #FFFFFF;
-  --color-input-border: #D8E0EA;
+  --color-button-text: #ffffff;
+  --color-card: #ffffff;
+  --color-input: #ffffff;
+  --color-input-border: #d8e0ea;
 
   /* Shadows */
-  --shadow-brand:
-    0 8px 24px rgba(20, 43, 74, 0.12);
+  --shadow-brand: 0 8px 24px rgba(20, 43, 74, 0.12);
 
-  --shadow-card:
-    0 4px 20px rgba(16, 36, 61, 0.06);
+  --shadow-card: 0 4px 20px rgba(16, 36, 61, 0.06);
 
-  --shadow-card-hover:
-    0 16px 40px rgba(16, 36, 61, 0.12);
+  --shadow-card-hover: 0 16px 40px rgba(16, 36, 61, 0.12);
 
-  --shadow-button:
-    0 6px 16px rgba(244, 123, 53, 0.24);
+  --shadow-button: 0 6px 16px rgba(244, 123, 53, 0.24);
 }
 
 /* ============================================================
@@ -85,57 +80,53 @@
   color-scheme: light;
 
   /* Brand */
-  --color-primary: #075B46;
-  --color-primary-hover: #064A3A;
-  --color-primary-light: #E5F4EE;
+  --color-primary: #075b46;
+  --color-primary-hover: #064a3a;
+  --color-primary-light: #e5f4ee;
 
-  --color-accent: #E6A23C;
-  --color-accent-hover: #CA8727;
-  --color-accent-light: #FFF5E3;
+  --color-accent: #e6a23c;
+  --color-accent-hover: #ca8727;
+  --color-accent-light: #fff5e3;
 
   /* Backgrounds */
-  --color-background: #FFFFFF;
-  --color-background-alt: #F6FAF8;
-  --color-background-dark: #063D31;
+  --color-background: #ffffff;
+  --color-background-alt: #f6faf8;
+  --color-background-dark: #063d31;
 
   /* Typography */
-  --color-text: #19342C;
-  --color-text-secondary: #61776E;
-  --color-text-muted: #91A39B;
-  --color-text-inverse: #FFFFFF;
+  --color-text: #19342c;
+  --color-text-secondary: #61776e;
+  --color-text-muted: #91a39b;
+  --color-text-inverse: #ffffff;
 
   /* Borders */
-  --color-border: #E1ECE6;
-  --color-border-strong: #C9DCD1;
+  --color-border: #e1ece6;
+  --color-border-strong: #c9dcd1;
 
   /* States */
-  --color-success: #15803D;
-  --color-success-light: #DCFCE7;
+  --color-success: #15803d;
+  --color-success-light: #dcfce7;
 
-  --color-error: #DC2626;
-  --color-error-light: #FEE2E2;
+  --color-error: #dc2626;
+  --color-error-light: #fee2e2;
 
-  --color-warning: #B7791F;
-  --color-warning-light: #FEF3C7;
+  --color-warning: #b7791f;
+  --color-warning-light: #fef3c7;
 
   /* Components */
-  --color-button-text: #FFFFFF;
-  --color-card: #FFFFFF;
-  --color-input: #FFFFFF;
-  --color-input-border: #D2E2D9;
+  --color-button-text: #ffffff;
+  --color-card: #ffffff;
+  --color-input: #ffffff;
+  --color-input-border: #d2e2d9;
 
   /* Shadows */
-  --shadow-brand:
-    0 8px 24px rgba(7, 91, 70, 0.12);
+  --shadow-brand: 0 8px 24px rgba(7, 91, 70, 0.12);
 
-  --shadow-card:
-    0 4px 20px rgba(6, 61, 49, 0.06);
+  --shadow-card: 0 4px 20px rgba(6, 61, 49, 0.06);
 
-  --shadow-card-hover:
-    0 16px 40px rgba(6, 61, 49, 0.12);
+  --shadow-card-hover: 0 16px 40px rgba(6, 61, 49, 0.12);
 
-  --shadow-button:
-    0 6px 16px rgba(230, 162, 60, 0.24);
+  --shadow-button: 0 6px 16px rgba(230, 162, 60, 0.24);
 }
 
 /* ============================================================
@@ -147,56 +138,52 @@
 
   /* Brand */
   --color-primary: #334155;
-  --color-primary-hover: #1E293B;
-  --color-primary-light: #F1F5F9;
+  --color-primary-hover: #1e293b;
+  --color-primary-light: #f1f5f9;
 
-  --color-accent: #DC4545;
-  --color-accent-hover: #BF3030;
-  --color-accent-light: #FEF0F0;
+  --color-accent: #dc4545;
+  --color-accent-hover: #bf3030;
+  --color-accent-light: #fef0f0;
 
   /* Backgrounds */
-  --color-background: #FFFFFF;
-  --color-background-alt: #F8FAFC;
-  --color-background-dark: #1E293B;
+  --color-background: #ffffff;
+  --color-background-alt: #f8fafc;
+  --color-background-dark: #1e293b;
 
   /* Typography */
-  --color-text: #1E293B;
-  --color-text-secondary: #64748B;
-  --color-text-muted: #94A3B8;
-  --color-text-inverse: #FFFFFF;
+  --color-text: #1e293b;
+  --color-text-secondary: #64748b;
+  --color-text-muted: #94a3b8;
+  --color-text-inverse: #ffffff;
 
   /* Borders */
-  --color-border: #E2E8F0;
-  --color-border-strong: #CBD5E1;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
 
   /* States */
-  --color-success: #15803D;
-  --color-success-light: #DCFCE7;
+  --color-success: #15803d;
+  --color-success-light: #dcfce7;
 
-  --color-error: #DC2626;
-  --color-error-light: #FEE2E2;
+  --color-error: #dc2626;
+  --color-error-light: #fee2e2;
 
-  --color-warning: #D97706;
-  --color-warning-light: #FEF3C7;
+  --color-warning: #d97706;
+  --color-warning-light: #fef3c7;
 
   /* Components */
-  --color-button-text: #FFFFFF;
-  --color-card: #FFFFFF;
-  --color-input: #FFFFFF;
-  --color-input-border: #CBD5E1;
+  --color-button-text: #ffffff;
+  --color-card: #ffffff;
+  --color-input: #ffffff;
+  --color-input-border: #cbd5e1;
 
   /* Shadows */
-  --shadow-brand:
-    0 8px 24px rgba(51, 65, 85, 0.12);
+  --shadow-brand: 0 8px 24px rgba(51, 65, 85, 0.12);
 
-  --shadow-card:
-    0 4px 20px rgba(30, 41, 59, 0.06);
+  --shadow-card: 0 4px 20px rgba(30, 41, 59, 0.06);
 
-  --shadow-card-hover:
-    0 16px 40px rgba(30, 41, 59, 0.12);
+  --shadow-card-hover: 0 16px 40px rgba(30, 41, 59, 0.12);
 
-  --shadow-button:
-    0 6px 16px rgba(220, 69, 69, 0.24);
+  --shadow-button: 0 6px 16px rgba(220, 69, 69, 0.24);
 }
 
 /* ============================================================
@@ -441,7 +428,7 @@ img {
 }
 
 .btn-white {
-  background: #FFFFFF;
+  background: #ffffff;
   color: var(--color-primary);
 }
 
@@ -513,8 +500,7 @@ img {
 .form-input:focus {
   border-color: var(--color-accent);
 
-  box-shadow:
-    0 0 0 3px var(--color-accent-light);
+  box-shadow: 0 0 0 3px var(--color-accent-light);
 }
 
 textarea.form-input {
@@ -549,7 +535,7 @@ textarea.form-input {
 }
 
 .rating-stars {
-  color: #F59E0B;
+  color: #f59e0b;
   letter-spacing: 0.1em;
 }
 
@@ -576,7 +562,7 @@ textarea.form-input {
   border-radius: 0.5rem;
 
   background: var(--color-primary);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .skip-link:focus {
